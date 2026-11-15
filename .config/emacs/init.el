@@ -364,7 +364,6 @@
         ("M-g M-c" . switch-to-completions)
         ("M-v" . switch-to-completions))
   :custom
-  (fido-mode t)
   (fido-vertical-mode t)
   (minibuffer-default-prompt-format " [%.22s]")
   (tab-always-indent 'complete)
