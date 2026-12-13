@@ -1,0 +1,18 @@
+[Unit]
+Description=Huawei Battery Protection
+After=systemd-modules-load.service sys-kernel-debug.mount
+Requires=sys-kernel-debug.mount
+
+[Service]
+Type=oneshot
+ExecStartPre=/sbin/modprobe huawei_wmi
+# 0x46 = 70
+# 0x28 = 40
+ExecStart=/bin/sh -c 'echo 0x462848011503 > /sys/kernel/debug/huawei-wmi/arg'
+ExecStart=/bin/cat /sys/kernel/debug/huawei-wmi/call
+ExecStart=/bin/cat /sys/kernel/debug/huawei-wmi/call
+ExecStart=/bin/sh -c 'echo 0x1603 > /sys/kernel/debug/huawei-wmi/arg'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
