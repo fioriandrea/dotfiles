@@ -349,11 +349,12 @@
     (my-disable-minibuffer-scrollbar)
     (add-hook 'after-make-frame-functions
               'my-disable-minibuffer-scrollbar-on-frame))
-  (defun my-icomplete-no-pending-input-p ()
+  ;; Skip completion when input is pending. Otherwise, redisplay
+  ;; minibuffer input before computing matches.
+  (defun my-icomplete-maybe-redisplay ()
     (sit-for 0))
-  ;; don't insert icomplete completion display if there's pending input
   (advice-add 'icomplete-exhibit :before-while
-              'my-icomplete-no-pending-input-p)
+              'my-icomplete-maybe-redisplay)
   :hook
   (icomplete-minibuffer-setup . my-icomplete-minibuffer-setup)
   :bind
