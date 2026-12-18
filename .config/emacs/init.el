@@ -398,6 +398,15 @@
   (define-key eshell-prompt-repeat-map (kbd "C-n") nil)
   (define-key eshell-prompt-repeat-map (kbd "C-p") nil))
 
+(use-package term
+  :init
+  (defun my-term-disable-scroll-margin ()
+    (setq-local scroll-margin 0))
+  :hook
+  ;; Let full-screen programs like htop move the cursor to either
+  ;; edge of the window without triggering automatic scrolling.
+  (term-mode . my-term-disable-scroll-margin))
+
 (use-package python
   :init
   (defun my-python-disable-eldoc-in-remote-buffers ()
