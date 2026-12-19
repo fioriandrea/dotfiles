@@ -399,6 +399,8 @@
   (define-key eshell-prompt-repeat-map (kbd "C-p") nil))
 
 (use-package term
+  :bind (:map term-raw-map
+              ("C-h" . help-command))
   :init
   (defun my-term-disable-scroll-margin ()
     (setq-local scroll-margin 0))
