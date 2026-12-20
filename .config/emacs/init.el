@@ -419,7 +419,7 @@
   ;; issues, as it invokes `python-shell-get-process-name', which can
   ;; be slow due to project root lookups, particularly in remote
   ;; buffers.  See Bug#80045.
-  (python-mode . my-python-disable-eldoc-in-remote-buffers))
+  (python-base-mode . my-python-disable-eldoc-in-remote-buffers))
 
 (use-package eldoc
   :custom
