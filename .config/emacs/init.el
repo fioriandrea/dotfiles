@@ -90,20 +90,12 @@
     (setq buffer-backed-up nil))
   (add-hook 'before-save-hook 'my-force-backup-of-buffer)
   (defun my-delete-autosave-current-buffer ()
-    (interactive)
-    (when buffer-file-name
-      (let ((auto-save-file (make-auto-save-file-name)))
-        (when (file-exists-p auto-save-file)
-          (delete-file auto-save-file)))))
-  (defun my-delete-autosave-all-buffers ()
-    (dolist (buf (buffer-list) t)
-      (with-current-buffer buf
-        (my-delete-autosave-current-buffer))))
+    (delete-auto-save-file-if-necessary t))
   (defun my-confirm-exit (prompt)
-    "Confirm exiting Emacs, then remove auto-save files."
     (when (y-or-n-p prompt)
-      (my-delete-autosave-all-buffers)
-      t))
+      (dolist (buf (buffer-list) t)
+        (with-current-buffer buf
+          (my-delete-autosave-current-buffer)))))
   (add-hook 'kill-buffer-hook 'my-delete-autosave-current-buffer)
   (add-to-list 'default-frame-alist '(fullscreen . maximized)))
 
