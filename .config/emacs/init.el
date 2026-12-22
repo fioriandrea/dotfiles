@@ -53,7 +53,6 @@
   (inhibit-startup-screen t)
   (tool-bar-mode nil)
   (menu-bar-mode t)
-  (confirm-kill-emacs 'my-confirm-exit)
   (view-read-only nil)
   (global-subword-mode t)
   (global-so-long-mode t)
@@ -89,14 +88,18 @@
   (defun my-force-backup-of-buffer ()
     (setq buffer-backed-up nil))
   (add-hook 'before-save-hook 'my-force-backup-of-buffer)
+  ;; Auto-save cleanup
   (defun my-delete-autosave-current-buffer ()
     (delete-auto-save-file-if-necessary t))
-  (defun my-confirm-exit (prompt)
-    (when (y-or-n-p prompt)
+  (defun my-confirm-exit ()
+    (when (y-or-n-p "Really kill Emacs?")
       (dolist (buf (buffer-list) t)
         (with-current-buffer buf
           (my-delete-autosave-current-buffer)))))
+  (add-hook 'kill-emacs-query-functions 'my-confirm-exit 100)
+  (setopt confirm-kill-emacs nil)
   (add-hook 'kill-buffer-hook 'my-delete-autosave-current-buffer)
+  ;; Other
   (add-to-list 'default-frame-alist '(fullscreen . maximized)))
 
 (use-package comp-run
