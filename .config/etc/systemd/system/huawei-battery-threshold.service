@@ -6,6 +6,8 @@ Requires=sys-kernel-debug.mount
 [Service]
 Type=oneshot
 ExecStartPre=/sbin/modprobe huawei_wmi
+# (let ((calc-number-radix 16)) (math-format-radix 70))
+# (format "0x%X" 70)
 # 0x46 = 70
 # 0x28 = 40
 ExecStart=/bin/sh -c 'echo 0x462848011503 > /sys/kernel/debug/huawei-wmi/arg'
