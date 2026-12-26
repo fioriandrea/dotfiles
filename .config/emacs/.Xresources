@@ -1,0 +1,4 @@
+! [[info:emacs#Lucid Resources]]
+Emacs.pane.menubar.font: DejaVu Sans Mono-32
+Emacs.menu*.font: DejaVu Sans Mono-32
+Emacs.dialog*.font: DejaVu Sans Mono-32
